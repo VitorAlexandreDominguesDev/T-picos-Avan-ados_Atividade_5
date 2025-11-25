@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard de Observabilidade (Simulado)</title>
+    <link rel="stylesheet" href="/styles.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+  </head>
+  <body>
+    <header>
+      <h1>Observabilidade - Dashboard Simulado</h1>
+      <div id="clients">Conectados: <span id="clientsCount">0</span></div>
+    </header>
+
+    <main>
+      <section class="metrics">
+        <div class="metric-card">
+          <h3>CPU</h3>
+          <div class="value" id="cpuValue">--%</div>
+          <canvas id="cpuChart"></canvas>
+        </div>
+
+        <div class="metric-card">
+          <h3>Memória</h3>
+          <div class="value" id="memValue">--%</div>
+          <canvas id="memChart"></canvas>
+        </div>
+
+        <div class="metric-card">
+          <h3>Requisições / s</h3>
+          <div class="value" id="rpsValue">--</div>
+          <canvas id="rpsChart"></canvas>
+        </div>
+
+        <div class="metric-card">
+          <h3>Tempo de Resposta (ms)</h3>
+          <div class="value" id="respValue">-- ms</div>
+          <canvas id="respChart"></canvas>
+        </div>
+      </section>
+
+      <section class="alerts-logs">
+        <div class="alerts">
+          <h2>Alertas</h2>
+          <ul id="alertsList"></ul>
+        </div>
+        <div class="logs">
+          <h2>Logs</h2>
+          <div id="logs" class="logsBox"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Simulação local — Socket.io, Node.js, Express.js, Chart.js</small>
+    </footer>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/client.js"></script>
+  </body>
+</html>
